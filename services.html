@@ -1,8 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="canonical" href="https://lettibuildingsolutions.com.au/services" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Letti Building Solutions" />
+<meta property="og:title" content="Services | Letti Building Solutions | Adelaide Carpenter &amp; Handyman" />
+<meta property="og:description" content="Carpentry, plastering, gyprock &amp; ceiling repairs, property maintenance, commercial building maintenance and renovations across Adelaide. Licensed BLD 271132. Free quotes." />
+<meta property="og:url" content="https://lettibuildingsolutions.com.au/services" />
+<meta property="og:image" content="https://lettibuildingsolutions.com.au/og-image.jpg" />
+<meta property="og:locale" content="en_AU" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/favicon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#242424" />
 <title>Services | Letti Building Solutions | Adelaide Carpenter & Handyman</title>
 <meta name="description" content="Carpentry, plastering, gyprock &amp; ceiling repairs, property maintenance, commercial building maintenance and renovations across Adelaide. Licensed BLD 271132. Free quotes." />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -102,6 +115,7 @@ footer a:hover { color: var(--accent); }
 .footer-logo span { color: var(--accent); }
 .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
 
+.nav-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; padding: 4px 8px; line-height: 1; }
 @media (max-width: 768px) {
   .service-layout { grid-template-columns: 1fr; gap: 36px; }
   .service-layout.reverse { direction: ltr; }
@@ -109,12 +123,11 @@ footer a:hover { color: var(--accent); }
   .service-nav-inner a { padding: 12px 14px; font-size: 0.82rem; }
   .footer-top { flex-direction: column; text-align: center; }
   .nav-toggle { display: block; }
-  .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--darker); flex-direction: column; padding: 8px 24px 20px; gap: 0; border-top: 1px solid rgba(255,255,255,0.1); z-index: 999; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--darker); flex-direction: column; padding: 8px 24px 20px; gap: 0; border-top: 1px solid rgba(255,255,255,0.1); z-index: 999; }
   .nav-links.open { display: flex; }
   .nav-links a:not(.nav-cta) { padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.07); color: rgba(255,255,255,0.85); }
   .nav-links .nav-cta { margin-top: 14px; text-align: center; border-radius: 6px; }
 }
-.nav-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; padding: 4px 8px; line-height: 1; }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17194411054"></script>
 <script>
@@ -128,14 +141,14 @@ gtag('config', 'AW-17194411054');
 
 <!-- NAV -->
 <nav>
-  <a href="index.html" class="nav-logo">Letti <span>Building Solutions</span></a>
+  <a href="/" class="nav-logo"><img src="/logo.webp" alt="Letti Building Solutions" width="640" height="381" style="height:44px;width:auto;display:block;" /></a>
 <button class="nav-toggle" aria-label="Menu">&#9776;</button>
   <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="services.html" class="active">Services</a>
-    <a href="areas.html">Areas</a>
-    <a href="faq.html">FAQ</a>
-    <a href="contact.html" class="nav-cta">Send A Request</a>
+    <a href="/">Home</a>
+    <a href="/services" class="active">Services</a>
+    <a href="/areas">Areas</a>
+    <a href="/faq">FAQ</a>
+    <a href="/contact" class="nav-cta">Send A Request</a>
   </div>
 </nav>
 
@@ -144,7 +157,7 @@ gtag('config', 'AW-17194411054');
   <div class="hero-badge">What We Do</div>
   <h1>Adelaide Carpentry, Plastering &amp; <span>Commercial Maintenance</span></h1>
   <p>From a single repair to a full renovation — here's what Paul does, how he does it, and what to expect when you get in touch.</p>
-  <a href="contact.html" class="btn-primary">Get a Free Quote →</a>
+  <a href="/contact" class="btn-primary">Get a Free Quote →</a>
 </section>
 
 <!-- QUICK NAV -->
@@ -182,7 +195,7 @@ gtag('config', 'AW-17194411054');
           <li>Custom Carpentry</li>
           <li>Security Doors</li>
         </ul>
-        <a href="contact.html" class="service-cta-inline">Get a Quote for Carpentry →</a>
+        <a href="/contact" class="service-cta-inline">Get a Quote for Carpentry →</a>
       </div>
       <div class="service-panel">
         <h4>Good to Know</h4>
@@ -236,7 +249,7 @@ gtag('config', 'AW-17194411054');
           <li>Bulkheads</li>
           <li>Shadowline Ceilings</li>
         </ul>
-        <a href="contact.html" class="service-cta-inline">Get a Quote for Plastering →</a>
+        <a href="/contact" class="service-cta-inline">Get a Quote for Plastering →</a>
       </div>
       <div class="service-panel">
         <h4>Good to Know</h4>
@@ -290,7 +303,7 @@ gtag('config', 'AW-17194411054');
           <li>Gate Repairs</li>
           <li>Pre-Sale Repairs</li>
         </ul>
-        <a href="contact.html" class="service-cta-inline">Get a Quote for Property Maintenance →</a>
+        <a href="/contact" class="service-cta-inline">Get a Quote for Property Maintenance →</a>
       </div>
       <div class="service-panel">
         <h4>Good to Know</h4>
@@ -344,7 +357,7 @@ gtag('config', 'AW-17194411054');
           <li>Waterproofing</li>
           <li>Room Conversions</li>
         </ul>
-        <a href="contact.html" class="service-cta-inline">Get a Quote for Renovations →</a>
+        <a href="/contact" class="service-cta-inline">Get a Quote for Renovations →</a>
       </div>
       <div class="service-panel">
         <h4>Good to Know</h4>
@@ -398,7 +411,7 @@ gtag('config', 'AW-17194411054');
           <li>Blind &amp; Curtain Fitting</li>
           <li>General Home Improvements</li>
         </ul>
-        <a href="contact.html" class="service-cta-inline">Get a Quote for Handyman Work →</a>
+        <a href="/contact" class="service-cta-inline">Get a Quote for Handyman Work →</a>
       </div>
       <div class="service-panel">
         <h4>Good to Know</h4>
@@ -460,7 +473,7 @@ gtag('config', 'AW-17194411054');
       <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:28px;">
         <div style="font-size:2rem;margin-bottom:14px;">⚡</div>
         <h3 style="color:var(--white);font-size:1rem;font-weight:700;margin-bottom:10px;">Reactive &amp; Make-Safe Works</h3>
-        <p style="color:rgba(255,255,255,0.6);font-size:0.88rem;line-height:1.75;">Urgent repairs, storm damage, ceiling collapses and make-safe works for commercial and strata properties. Paul responds promptly and is straight with you about timing.</p>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.88rem;line-height:1.75;">Urgent repairs, storm damage, ceiling collapses and make-safe works for commercial and strata properties. Paul gets back to you within 24 hours and is straight with you about timing.</p>
       </div>
       <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:28px;">
         <div style="font-size:2rem;margin-bottom:14px;">🤝</div>
@@ -469,7 +482,7 @@ gtag('config', 'AW-17194411054');
       </div>
     </div>
     <div style="text-align:center;">
-      <a href="contact.html" style="display:inline-block;background:var(--accent);color:var(--white);padding:16px 40px;border-radius:8px;text-decoration:none;font-weight:700;font-size:1rem;">Discuss a Commercial Contract →</a>
+      <a href="/contact" style="display:inline-block;background:var(--accent);color:var(--white);padding:16px 40px;border-radius:8px;text-decoration:none;font-weight:700;font-size:1rem;">Discuss a Commercial Contract →</a>
     </div>
   </div>
 </section>
@@ -479,8 +492,8 @@ gtag('config', 'AW-17194411054');
   <h2>Not Sure What You Need?</h2>
   <p>Just describe the job and Paul will tell you straight whether he can help, what's involved, and what it'll cost.</p>
   <div class="cta-group">
-    <a href="contact.html" class="btn-primary">Send an Enquiry →</a>
-    <a href="index.html" class="btn-secondary">Back to Home</a>
+    <a href="/contact" class="btn-primary">Send an Enquiry →</a>
+    <a href="/" class="btn-secondary">Back to Home</a>
   </div>
 </section>
 
@@ -488,17 +501,19 @@ gtag('config', 'AW-17194411054');
 <footer>
   <div class="footer-top">
     <div class="footer-logo">Letti <span>Building Solutions</span></div>
-    <nav class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="contact.html">Get a Quote</a>
-      <a href="https://hipages.com.au/connect/lettibuildingsolutions" target="_blank">HiPages</a>
-      <a href="https://www.instagram.com/letti.buildingsolutions/" target="_blank">Instagram</a>
-      <a href="https://www.facebook.com/lettibuildingsolutions" target="_blank">Facebook</a>
-    </nav>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/areas">Areas</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Get a Quote</a>
+      <a href="https://hipages.com.au/connect/lettibuildingsolutions" target="_blank" rel="noopener">hipages</a>
+      <a href="https://www.instagram.com/letti.buildingsolutions/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/lettibuildingsolutions" target="_blank" rel="noopener">Facebook</a>
+    </div>
   </div>
-  <div>SA Builder's Licence BLD 271132 &nbsp;·&nbsp; ABN 63 771 076 406 &nbsp;·&nbsp; Adelaide, SA</div>
-  <div style="margin-top:6px;"><a href="mailto:info@lettibuildingsolutions.com.au" style="color:rgba(255,255,255,0.5);">info@lettibuildingsolutions.com.au</a></div>
+  <div>SA Builder's Licence BLD 271132 &nbsp;·&nbsp; ABN 63 771 076 406 &nbsp;·&nbsp; Grange, Adelaide SA</div>
+  <div style="margin-top:6px;"><a href="mailto:info@lettibuildingsolutions.com.au">info@lettibuildingsolutions.com.au</a></div>
   <div style="margin-top:6px;">© 2026 Letti Building Solutions. All rights reserved.</div>
 </footer>
 

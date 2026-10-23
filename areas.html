@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="canonical" href="https://lettibuildingsolutions.com.au/areas" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Letti Building Solutions" />
+<meta property="og:title" content="Service Areas | Adelaide Carpenter &amp; Maintenance | Letti Building Solutions" />
+<meta property="og:description" content="Letti Building Solutions covers Grange and suburbs within 10–15 km — carpentry, plastering and property maintenance across western, northern and inner Adelaide. Licensed BLD 271132." />
+<meta property="og:url" content="https://lettibuildingsolutions.com.au/areas" />
+<meta property="og:image" content="https://lettibuildingsolutions.com.au/og-image.jpg" />
+<meta property="og:locale" content="en_AU" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/favicon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#242424" />
 <title>Service Areas | Adelaide Carpenter & Maintenance | Letti Building Solutions</title>
-<meta name="description" content="Letti Building Solutions services Grange and surrounding Adelaide suburbs — carpentry, plastering and property maintenance across western, northern and inner Adelaide. Licensed BLD 271132." />
+<meta name="description" content="Letti Building Solutions covers Grange and suburbs within 10–15 km — carpentry, plastering and property maintenance across western, northern and inner Adelaide. Licensed BLD 271132." />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 <style>
@@ -92,7 +105,7 @@ footer a:hover { color: var(--accent); }
 .nav-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; padding: 4px 8px; line-height: 1; }
 @media (max-width: 768px) {
   .nav-toggle { display: block; }
-  .nav-right { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--darker); flex-direction: column; padding: 8px 24px 20px; gap: 0; border-top: 1px solid rgba(255,255,255,0.1); z-index: 999; }
+  .nav-right { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--darker); flex-direction: column; padding: 8px 24px 20px; gap: 0; border-top: 1px solid rgba(255,255,255,0.1); z-index: 999; }
   .nav-right.open { display: flex; }
   .nav-right a:not(.nav-cta) { padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.07); color: rgba(255,255,255,0.85); }
   .nav-right .nav-cta { margin-top: 14px; text-align: center; border-radius: 6px; }
@@ -112,14 +125,14 @@ gtag('config', 'AW-17194411054');
 
 <!-- NAV -->
 <nav>
-  <a href="index.html" class="nav-logo">Letti <span>Building Solutions</span></a>
+  <a href="/" class="nav-logo"><img src="/logo.webp" alt="Letti Building Solutions" width="640" height="381" style="height:44px;width:auto;display:block;" /></a>
   <button class="nav-toggle" aria-label="Menu">&#9776;</button>
   <div class="nav-right">
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="areas.html" class="active">Areas</a>
-    <a href="faq.html">FAQ</a>
-    <a href="contact.html" class="nav-cta">Send A Request</a>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/areas" class="active">Areas</a>
+    <a href="/faq">FAQ</a>
+    <a href="/contact" class="nav-cta">Send A Request</a>
   </div>
 </nav>
 
@@ -127,7 +140,7 @@ gtag('config', 'AW-17194411054');
 <section class="hero">
   <div class="hero-badge">Adelaide Western Suburbs</div>
   <h1>Areas We <span>Service</span></h1>
-  <p>Paul covers the western, northern and inner Adelaide suburbs — roughly a 15–20 km radius across greater Adelaide.</p>
+  <p>Paul covers the western, northern and inner Adelaide suburbs — within roughly 10–15 km of our base in Grange.</p>
 </section>
 
 <!-- MAP -->
@@ -228,7 +241,7 @@ gtag('config', 'AW-17194411054');
     <div class="not-listed">
       <h3>Not sure if we cover your area?</h3>
       <p>Just ask — send a request with your suburb and Paul will let you know if he can help. No obligation.</p>
-      <a href="contact.html" class="btn-accent">Send a Request →</a>
+      <a href="/contact" class="btn-accent">Send a Request →</a>
     </div>
 
   </div>
@@ -237,34 +250,35 @@ gtag('config', 'AW-17194411054');
 <!-- CTA BANNER -->
 <section class="cta-banner">
   <h2>Ready to Get Started?</h2>
-  <p>Free quotes, no obligation. Paul responds the same day.</p>
-  <a href="contact.html" class="btn-white">Get a Free Quote →</a>
+  <p>Free quotes, no obligation. Paul gets back to you within 24 hours.</p>
+  <a href="/contact" class="btn-white">Get a Free Quote →</a>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
     <div class="footer-logo">Letti <span>Building Solutions</span></div>
-    <nav class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="areas.html">Areas</a>
-      <a href="faq.html">FAQ</a>
-      <a href="https://hipages.com.au/connect/lettibuildingsolutions" target="_blank">HiPages</a>
-      <a href="https://www.instagram.com/letti.buildingsolutions/" target="_blank">Instagram</a>
-      <a href="https://www.facebook.com/lettibuildingsolutions" target="_blank">Facebook</a>
-    </nav>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/areas">Areas</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Get a Quote</a>
+      <a href="https://hipages.com.au/connect/lettibuildingsolutions" target="_blank" rel="noopener">hipages</a>
+      <a href="https://www.instagram.com/letti.buildingsolutions/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/lettibuildingsolutions" target="_blank" rel="noopener">Facebook</a>
+    </div>
   </div>
-  <div>SA Builder's Licence BLD 271132 &nbsp;·&nbsp; ABN 63 771 076 406 &nbsp;·&nbsp; Adelaide, SA</div>
-  <div style="margin-top:6px;"><a href="mailto:info@lettibuildingsolutions.com.au" style="color:rgba(255,255,255,0.5);">info@lettibuildingsolutions.com.au</a></div>
+  <div>SA Builder's Licence BLD 271132 &nbsp;·&nbsp; ABN 63 771 076 406 &nbsp;·&nbsp; Grange, Adelaide SA</div>
+  <div style="margin-top:6px;"><a href="mailto:info@lettibuildingsolutions.com.au">info@lettibuildingsolutions.com.au</a></div>
   <div style="margin-top:6px;">© 2026 Letti Building Solutions. All rights reserved.</div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const GRANGE = [-34.9033, 138.4831];
-// Map center shifted east so the 20km circle stays over land, not ocean
-const MAP_CENTER = [-34.90, 138.62];
+// Map centred slightly east of Grange so the 15km circle sits mostly over land
+const MAP_CENTER = [-34.90, 138.56];
 
 const map = L.map('map', {
   center: MAP_CENTER,
@@ -277,9 +291,9 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19
 }).addTo(map);
 
-// Service radius circle — 20km, clipped to land (centred on Grange)
+// Service radius circle — 15km, centred on Grange
 L.circle(GRANGE, {
-  radius: 20000,
+  radius: 15000,
   color: '#8c2020',
   fillColor: '#8c2020',
   fillOpacity: 0.07,
@@ -287,11 +301,11 @@ L.circle(GRANGE, {
   dashArray: '8, 5'
 }).addTo(map);
 
-// 20km label on the circle edge (north point)
-L.marker([-34.7237, 138.4831], {
+// 15km label on the circle edge (north point)
+L.marker([-34.7684, 138.4831], {
   icon: L.divIcon({
     className: '',
-    html: '<div style="background:#8c2020;color:#fff;font-size:0.72rem;font-weight:700;padding:3px 8px;border-radius:12px;white-space:nowrap;">~20 km radius</div>',
+    html: '<div style="background:#8c2020;color:#fff;font-size:0.72rem;font-weight:700;padding:3px 8px;border-radius:12px;white-space:nowrap;">~15 km radius</div>',
     iconAnchor: [48, 10]
   })
 }).addTo(map);
