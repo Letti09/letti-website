@@ -1,3 +1,15 @@
-# Old duplicate homepage -> real homepage
-/letti-building-solutions       /    301!
-/letti-building-solutions.html  /    301!
+# Old duplicate of the home page
+/letti-building-solutions.html   /              301!
+/letti-building-solutions        /              301!
+
+# Send .html addresses to the clean ones so Google only sees one version of each page
+/index.html                      /              301!
+/services.html                   /services      301!
+/areas.html                      /areas         301!
+/faq.html                        /faq           301!
+/contact.html                    /contact       301!
+/privacy.html                    /privacy       301!
+/thank-you.html                  /thank-you     301!
+/carpenter-grange.html           /carpenter-grange         301!
+/carpenter-henley-beach.html     /carpenter-henley-beach   301!
+/carpenter-west-lakes.html       /carpenter-west-lakes     301!

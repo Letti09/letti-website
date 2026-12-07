@@ -198,7 +198,7 @@ gtag('config', 'AW-17194411054');
       <div class="step">
         <div class="step-number">2</div>
         <h3>Paul Gets Back to You</h3>
-        <p>Paul reviews your request and gets back to you within 24 hours — by call, SMS or email, whichever you prefer.</p>
+        <p>Paul reviews your request and gets back to you by email within 24 hours.</p>
       </div>
       <div class="step">
         <div class="step-number">3</div>
@@ -221,8 +221,8 @@ gtag('config', 'AW-17194411054');
     <div class="trust-bar">
       <div class="trust-item"><span class="trust-icon">✅</span> Free quotes, no obligation</div>
       <div class="trust-item"><span class="trust-icon">🛡️</span> Licensed BLD 271132 &amp; insured</div>
-      <div class="trust-item"><span class="trust-icon">⭐</span> 5.0 from 202 reviews on HiPages</div>
-      <div class="trust-item"><span class="trust-icon">📍</span> Western, northern &amp; inner Adelaide</div>
+      <div class="trust-item"><span class="trust-icon">⭐</span> 5.0 from 202 reviews on hipages</div>
+      <div class="trust-item"><span class="trust-icon">📍</span> 10–15 km from Grange</div>
     </div>
 
     
@@ -239,8 +239,8 @@ gtag('config', 'AW-17194411054');
           <input type="text" id="name" name="name" placeholder="e.g. Sarah Johnson" autocomplete="name" required />
         </div>
         <div>
-          <label for="phone">Phone Number <span class="req">*</span></label>
-          <input type="tel" id="phone" name="phone" placeholder="e.g. 04XX XXX XXX" autocomplete="tel" required />
+          <label for="phone">Phone Number <span style="font-weight:400;opacity:0.7;">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="e.g. 04XX XXX XXX" autocomplete="tel" />
         </div>
       </div>
       <div class="form-row">
@@ -254,14 +254,6 @@ gtag('config', 'AW-17194411054');
         </div>
       </div>
       <div>
-        <label>Best way to contact you</label>
-        <div class="choice-row">
-          <label><input type="radio" name="contact_method" value="Call" checked /> Call</label>
-          <label><input type="radio" name="contact_method" value="SMS" /> SMS</label>
-          <label><input type="radio" name="contact_method" value="Email" /> Email</label>
-        </div>
-      </div>
-      <div>
         <label for="service">Type of Work <span class="req">*</span></label>
         <select id="service" name="service" required>
           <option value="" disabled selected>Select a service...</option>
@@ -271,6 +263,7 @@ gtag('config', 'AW-17194411054');
           <option>Property Maintenance</option>
           <option>Renovation &amp; Fit-Out</option>
           <option>Handyman &amp; General Repairs</option>
+          <option>Commercial or Strata Maintenance</option>
           <option>Not sure — describe below</option>
         </select>
       </div>
@@ -321,7 +314,7 @@ gtag('config', 'AW-17194411054');
         <span class="field-warn" id="photo-warn" hidden>Those photos are too large to send here (8MB total). Please send them by replying to Paul's email instead.</span>
       </div>
       <button type="submit" class="submit-btn">Send My Request to Paul →</button>
-      <p class="form-note">By submitting you agree to Paul contacting you about this job. No spam — ever.</p>
+      <p class="form-note">By submitting you agree to Paul contacting you about this job. No spam — ever. See our <a href="/privacy" style="color:inherit;">privacy policy</a>.</p>
     </form>
   </div>
 </section>
@@ -338,7 +331,9 @@ gtag('config', 'AW-17194411054');
       <a href="/contact">Get a Quote</a>
       <a href="https://hipages.com.au/connect/lettibuildingsolutions" target="_blank" rel="noopener">hipages</a>
       <a href="https://www.instagram.com/letti.buildingsolutions/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://maps.google.com/?cid=13366650429454364524" target="_blank" rel="noopener">Google</a>
       <a href="https://www.facebook.com/lettibuildingsolutions" target="_blank" rel="noopener">Facebook</a>
+      <a href="/privacy">Privacy</a>
     </div>
   </div>
   <div>SA Builder's Licence BLD 271132 &nbsp;·&nbsp; ABN 63 771 076 406 &nbsp;·&nbsp; Grange, Adelaide SA</div>
@@ -352,19 +347,65 @@ gtag('config', 'AW-17194411054');
   var files = ['photo1', 'photo2', 'photo3'].map(function (id) { return document.getElementById(id); });
   var warn = document.getElementById('photo-warn');
   var LIMIT = 7.5 * 1024 * 1024; // Netlify Forms caps each submission at 8MB
+  var MAX_SIDE = 1600, QUALITY = 0.8, SHRINK_OVER = 1024 * 1024;
+  var pending = [];
   function totalSize() {
     return files.reduce(function (t, el) { return t + (el.files[0] ? el.files[0].size : 0); }, 0);
   }
+  // Shrink big phone photos in the browser so 3 photos fit under Netlify's limit.
+  // Falls back to the original file if the browser can't read or replace it (e.g. HEIC outside Safari).
+  function shrink(file) {
+    return new Promise(function (resolve) {
+      if (!/^image\//.test(file.type) || file.size < SHRINK_OVER || !window.HTMLCanvasElement) return resolve(file);
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+      img.onload = function () {
+        var scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (blob) {
+          if (!blob || blob.size >= file.size) return resolve(file);
+          resolve(new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
+        }, 'image/jpeg', QUALITY);
+      };
+      img.src = url;
+    });
+  }
+  function checkTotal(el) {
+    if (totalSize() > LIMIT) { el.value = ''; warn.hidden = false; } else { warn.hidden = true; }
+  }
   files.forEach(function (el) {
     el.addEventListener('change', function () {
-      if (totalSize() > LIMIT) { el.value = ''; warn.hidden = false; } else { warn.hidden = true; }
+      var f = el.files[0];
+      if (!f) return checkTotal(el);
+      var job = shrink(f).then(function (small) {
+        if (small !== f) {
+          try { var dt = new DataTransfer(); dt.items.add(small); el.files = dt.files; } catch (e) { /* keep original */ }
+        }
+        // Only judge the total once every photo has finished shrinking.
+        return Promise.all(pending.filter(function (p) { return p !== job; })).then(function () { checkTotal(el); });
+      });
+      pending.push(job);
+      job.then(function () { pending.splice(pending.indexOf(job), 1); });
     });
   });
-  // Email subject e.g. "Quote request – Handyman & General Repairs – Forestville (URGENT)"
-  form.addEventListener('submit', function () {
+  function setSubject() {
+    // Email subject e.g. "Quote request – Handyman & General Repairs – Forestville (URGENT)"
     var type = form.service.value || 'Job';
     var urgent = /^Urgent/.test(form.timeframe.value) ? ' (URGENT)' : '';
     document.getElementById('form-subject').value = 'Quote request – ' + type + ' – ' + form.suburb.value + urgent;
+  }
+  form.addEventListener('submit', function (e) {
+    setSubject();
+    if (pending.length) {
+      // A photo is still being shrunk: wait for it, then send.
+      e.preventDefault();
+      var btn = form.querySelector('.submit-btn');
+      btn.disabled = true; btn.textContent = 'Preparing photos…';
+      Promise.all(pending.slice()).then(function () { HTMLFormElement.prototype.submit.call(form); });
+    }
   });
 })();
 </script>
