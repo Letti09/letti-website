@@ -7,7 +7,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Letti Building Solutions" />
 <meta property="og:title" content="Adelaide Suburbs We Service | Letti Building Solutions" />
-<meta property="og:description" content="Carpentry, ceiling repairs and property maintenance within 10–15 km of Grange, including Henley Beach, West Lakes, Glenelg and the CBD. Free quotes." />
+<meta property="og:description" content="Carpentry, ceiling repairs and property maintenance across western, northern and inner Adelaide, including Henley Beach, West Lakes, Glenelg and the CBD." />
 <meta property="og:url" content="https://lettibuildingsolutions.com.au/areas" />
 <meta property="og:image" content="https://lettibuildingsolutions.com.au/og-image.jpg" />
 <meta property="og:locale" content="en_AU" />
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#242424" />
 <title>Adelaide Suburbs We Service | Letti Building Solutions</title>
-<meta name="description" content="Carpentry, ceiling repairs and property maintenance within 10–15 km of Grange, including Henley Beach, West Lakes, Glenelg and the CBD. Free quotes." />
+<meta name="description" content="Carpentry, ceiling repairs and property maintenance across western, northern and inner Adelaide, including Henley Beach, West Lakes, Glenelg and the CBD." />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 <style>
@@ -138,9 +138,9 @@ gtag('config', 'AW-17194411054');
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">Based in Grange · 10–15 km</div>
+  <div class="hero-badge">Western, Northern &amp; Inner Adelaide</div>
   <h1>Adelaide Suburbs We <span>Service</span></h1>
-  <p>Paul covers the western, northern and inner Adelaide suburbs, plus nearby southern suburbs like Glenelg and Brighton — within roughly 10–15 km of our base in Grange.</p>
+  <p>Paul covers the western, northern and inner Adelaide suburbs, plus nearby southern suburbs like Glenelg and Brighton.</p>
 </section>
 
 <!-- MAP -->
@@ -278,8 +278,6 @@ gtag('config', 'AW-17194411054');
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const GRANGE = [-34.9033, 138.4831];
-// Map centred slightly east of Grange so the 15km circle sits mostly over land
 const MAP_CENTER = [-34.90, 138.56];
 
 const map = L.map('map', {
@@ -293,25 +291,6 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19
 }).addTo(map);
 
-// Service radius circle — 15km, centred on Grange
-L.circle(GRANGE, {
-  radius: 15000,
-  color: '#8c2020',
-  fillColor: '#8c2020',
-  fillOpacity: 0.07,
-  weight: 2,
-  dashArray: '8, 5'
-}).addTo(map);
-
-// 15km label on the circle edge (north point)
-L.marker([-34.7684, 138.4831], {
-  icon: L.divIcon({
-    className: '',
-    html: '<div style="background:#8c2020;color:#fff;font-size:0.72rem;font-weight:700;padding:3px 8px;border-radius:12px;white-space:nowrap;">~15 km radius</div>',
-    iconAnchor: [48, 10]
-  })
-}).addTo(map);
-
 // Dot marker for regular suburbs
 const dot = L.divIcon({
   className: '',
@@ -320,16 +299,8 @@ const dot = L.divIcon({
   iconAnchor: [4, 4]
 });
 
-// Home base marker (larger)
-const homeDot = L.divIcon({
-  className: '',
-  html: '<div style="width:14px;height:14px;background:#8c2020;border:3px solid #fff;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.4);"></div>',
-  iconSize: [14, 14],
-  iconAnchor: [7, 7]
-});
-
 const suburbs = [
-  { name: "Grange", lat: -34.9033, lng: 138.4831, home: true },
+  { name: "Grange", lat: -34.9033, lng: 138.4831 },
   // Coastal West
   { name: "Henley Beach", lat: -34.9215, lng: 138.4870 },
   { name: "Henley Beach South", lat: -34.9340, lng: 138.4900 },
@@ -388,12 +359,10 @@ const suburbs = [
 ];
 
 suburbs.forEach(s => {
-  L.marker([s.lat, s.lng], { icon: s.home ? homeDot : dot })
+  L.marker([s.lat, s.lng], { icon: dot })
     .addTo(map)
     .bindPopup(
-      s.home
-        ? '<strong style="color:#8c2020;">Grange</strong>'
-        : `<strong>${s.name}</strong>`,
+      `<strong>${s.name}</strong>`,
       { maxWidth: 180 }
     );
 });
