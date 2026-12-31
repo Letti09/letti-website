@@ -6,8 +6,8 @@
 <link rel="canonical" href="https://lettibuildingsolutions.com.au/services" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Letti Building Solutions" />
-<meta property="og:title" content="Services | Letti Building Solutions | Adelaide Carpenter &amp; Handyman" />
-<meta property="og:description" content="Carpentry, plastering, gyprock &amp; ceiling repairs, property maintenance, commercial building maintenance and renovations across Adelaide. Licensed BLD 271132. Free quotes." />
+<meta property="og:title" content="Carpentry, Ceilings &amp; Repairs Adelaide | Letti Building" />
+<meta property="og:description" content="Doors, ceiling repairs, gyprock, renovations and property maintenance across Adelaide. Homes, strata and commercial. Licensed BLD 271132. Free quotes." />
 <meta property="og:url" content="https://lettibuildingsolutions.com.au/services" />
 <meta property="og:image" content="https://lettibuildingsolutions.com.au/og-image.jpg" />
 <meta property="og:locale" content="en_AU" />
@@ -16,8 +16,8 @@
 <link rel="icon" type="image/png" href="/favicon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#242424" />
-<title>Services | Letti Building Solutions | Adelaide Carpenter & Handyman</title>
-<meta name="description" content="Carpentry, plastering, gyprock &amp; ceiling repairs, property maintenance, commercial building maintenance and renovations across Adelaide. Licensed BLD 271132. Free quotes." />
+<title>Carpentry, Ceilings &amp; Repairs Adelaide | Letti Building</title>
+<meta name="description" content="Doors, ceiling repairs, gyprock, renovations and property maintenance across Adelaide. Homes, strata and commercial. Licensed BLD 271132. Free quotes." />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -155,7 +155,7 @@ gtag('config', 'AW-17194411054');
 <!-- NAV -->
 <nav>
   <a href="/" class="nav-logo"><img src="/logo.webp" alt="Letti Building Solutions" width="640" height="381" style="height:44px;width:auto;display:block;" /></a>
-<button class="nav-toggle" aria-label="Menu">&#9776;</button>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
   <div class="nav-links">
     <a href="/">Home</a>
     <a href="/services" class="active">Services</a>
@@ -222,7 +222,7 @@ gtag('config', 'AW-17194411054');
         </div>
         <div class="panel-stat">
           <div class="panel-stat-icon">🏡</div>
-          <div class="panel-stat-text"><strong>Outdoor carpentry</strong>Pergolas, decking, fencing — built to last in Adelaide's climate with quality treated timber.</div>
+          <div class="panel-stat-text"><strong>Outdoor carpentry</strong>Pergolas, decking and fence repairs — built to last in Adelaide's climate with quality treated timber.</div>
         </div>
         <div class="faq-mini">
           <div class="faq-mini-item">
@@ -366,8 +366,6 @@ gtag('config', 'AW-17194411054');
           <li>Cabinet Installation</li>
           <li>Storage Solutions</li>
           <li>Vanity Replacement</li>
-          <li>Tiling (minor)</li>
-          <li>Waterproofing</li>
           <li>Room Conversions</li>
         </ul>
         <a href="/contact" class="service-cta-inline">Get a Quote for Renovations →</a>
@@ -384,7 +382,7 @@ gtag('config', 'AW-17194411054');
         </div>
         <div class="panel-stat">
           <div class="panel-stat-icon">🛁</div>
-          <div class="panel-stat-text"><strong>Bathroom &amp; laundry upgrades</strong>Vanities, cabinetry, shelving, waterproofing, tiling — full upgrade or just the parts you need done.</div>
+          <div class="panel-stat-text"><strong>Bathroom &amp; laundry upgrades</strong>Vanities, cabinetry and shelving — the whole list or just the parts you need done.</div>
         </div>
         <div class="faq-mini">
           <div class="faq-mini-item">
@@ -533,16 +531,17 @@ gtag('config', 'AW-17194411054');
 </footer>
 
 <script>
-document.querySelector('.nav-toggle').addEventListener('click', function() {
-  var menu = document.querySelector('.nav-links') || document.querySelector('.nav-right');
-  if (menu) menu.classList.toggle('open');
-});
-document.addEventListener('click', function(e) {
-  if (!e.target.closest('nav')) {
-    var menu = document.querySelector('.nav-links') || document.querySelector('.nav-right');
-    if (menu) menu.classList.remove('open');
-  }
-});
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.querySelector('.nav-links');
+  toggle.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('nav')) { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+  });
+})();
 </script>
 </body>
 </html>
