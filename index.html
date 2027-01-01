@@ -75,6 +75,15 @@ section { padding: 72px 24px; }
 .hero-rating { margin-bottom: 18px; font-size: 0.95rem; color: rgba(255,255,255,0.78); }
 .hero-rating .stars { color: #f5b301; letter-spacing: 2px; margin-right: 6px; }
 .hero-rating a { color: rgba(255,255,255,0.85); }
+.hero-photo { display: block; width: 100%; max-width: 240px; height: auto; margin: 32px auto 0; border-radius: 12px; }
+@media (min-width: 900px) {
+  .hero { text-align: left; padding: 64px 24px; }
+  .hero-inner { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: center; }
+  .hero-headline { font-size: clamp(2.2rem, 3.6vw, 2.9rem); text-wrap: balance; }
+  .hero-lead { margin-left: 0; }
+  .hero-actions, .hero-points { justify-content: flex-start; }
+  .hero-photo { max-width: none; margin: 0; }
+}
 
 /* ABOUT */
 .about { background: var(--light); }
@@ -222,6 +231,8 @@ gtag('config', 'AW-17194411054');
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-inner">
+  <div class="hero-text">
   <h1>
     <span class="hero-kicker">Adelaide Carpenter &amp; Property Maintenance</span>
     <span class="hero-headline">Repairs done properly, by a tradie who turns up.</span>
@@ -237,6 +248,9 @@ gtag('config', 'AW-17194411054');
     <li>✅ Licensed &amp; insured</li>
     <li>✅ NDIS welcome</li>
   </ul>
+  </div>
+  <img class="hero-photo" src="/paul-letti-building-solutions.webp" alt="Paul from Letti Building Solutions, licensed Adelaide carpenter" width="1000" height="1037" />
+  </div>
 </section>
 
 <!-- ABOUT -->
